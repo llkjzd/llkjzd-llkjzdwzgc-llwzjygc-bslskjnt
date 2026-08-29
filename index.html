@@ -1,0 +1,3150 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>八年级上册历史科技脑图</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4a6bff;
+            --secondary-color: #00c8ff;
+            --dark-color: #1a1a2e;
+            --light-color: #f5f7ff;
+            --accent-color: #ff2d75;
+            --text-color: #e6e6e6;
+            --highlight-color: #fffde7;
+            --significance-color: #4a90e2;
+            --significance-bg: rgba(255, 255, 180, 0.3);
+        }
+        
+        body {
+            font-family: 'Segoe UI', 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            color: var(--text-color);
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+            padding-bottom: 80px; /* 为底部工具栏留出空间 */
+        }
+        
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            text-shadow: 0 0 10px rgba(74, 107, 255, 0.5);
+            position: relative;
+            padding-bottom: 15px;
+        }
+        
+        h1::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            border-radius: 3px;
+        }
+        
+        /* 搜索框样式 */
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .search-btn {
+            background: linear-gradient(135deg, var(--primary-color), #6a8aff);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(74, 107, 255, 0.3);
+        }
+        
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(74, 107, 255, 0.4);
+        }
+        
+        /* 搜索模态框 */
+        .search-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 50px;
+        }
+        
+        .search-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 25px;
+            border-radius: 15px;
+            width: 70%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid rgba(74, 107, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .search-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .search-title {
+            font-size: 1.5rem;
+            color: var(--secondary-color);
+            margin: 0;
+        }
+        
+        .search-close {
+            font-size: 1.8rem;
+            color: var(--accent-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .search-close:hover {
+            transform: rotate(90deg);
+        }
+        
+        .search-input-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: 12px 20px;
+            border-radius: 30px;
+            border: none;
+            background: rgba(0, 0, 0, 0.3);
+            color: white;
+            font-size: 1rem;
+            border: 1px solid rgba(74, 107, 255, 0.3);
+            padding-right: 50px;
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 10px rgba(74, 107, 255, 0.5);
+        }
+        
+        .search-icon {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--secondary-color);
+        }
+        
+        .search-results {
+            margin-top: 20px;
+        }
+        
+        .search-result-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .search-result-item:hover {
+            background: rgba(0, 0, 0, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .search-result-title {
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .search-result-context {
+            color: var(--text-color);
+            font-size: 0.9rem;
+            margin-bottom: 5px;
+        }
+        
+        .search-result-path {
+            color: #aaa;
+            font-size: 0.8rem;
+            font-style: italic;
+        }
+        
+        .highlight {
+            background-color: rgba(255, 255, 0, 0.3);
+            color: #4a6bff;
+            font-weight: bold;
+            padding: 0 2px;
+            border-radius: 3px;
+        }
+        
+        /* 意义或影响内容样式 */
+        .significance {
+            color: var(--significance-color);
+            padding: 2px 0;
+            font-weight: bold;
+        }
+        
+        /* 科技感卡片样式 */
+        .tech-card {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(74, 107, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        
+        .tech-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, 
+                transparent 48%, 
+                rgba(74, 107, 255, 0.1) 49%, 
+                rgba(74, 107, 255, 0.1) 51%, 
+                transparent 52%);
+            background-size: 10px 10px;
+            pointer-events: none;
+            opacity: 0.3;
+        }
+        
+        .tech-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.4);
+            border-color: rgba(74, 107, 255, 0.4);
+        }
+        
+        /* 脑图容器 - 扩大1.5倍 */
+        .mindmap-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 600px; /* 扩大高度 */
+            position: relative;
+            margin-top: 30px; /* 增加与单元标题的距离 */
+        }
+        
+        /* 单元标题样式 */
+        .unit-title {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .unit-title:hover {
+            color: var(--secondary-color);
+        }
+        
+        .unit-title::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary-color);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            font-size: 14px;
+        }
+        
+        /* 脑图主体样式 - 扩大尺寸 */
+        .mindmap {
+            width: 100%;
+            height: 500px; /* 固定高度确保脑图完整显示 */
+            position: relative;
+            margin-bottom: 40px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            border: 1px dashed rgba(74, 107, 255, 0.3);
+            margin-top: 20px; /* 增加与标题的距离 */
+        }
+        
+        /* 中心节点 */
+        .central-node {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--primary-color);
+            color: white;
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1.2rem;
+            font-weight: bold;
+            box-shadow: 0 0 20px rgba(74, 107, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .central-node:hover {
+            transform: translate(-50%, -50%) scale(1.05);
+            box-shadow: 0 0 30px rgba(74, 107, 255, 0.7);
+        }
+        
+        /* 分支样式 */
+        .branch {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(0, 200, 255, 0.2);
+            border: 2px solid var(--secondary-color);
+            color: white;
+            z-index: 5;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+        
+        .branch:hover {
+            background: rgba(0, 200, 255, 0.3);
+            transform: scale(1.05);
+        }
+        
+        /* 连接线 */
+        .connector {
+            position: absolute;
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            height: 2px;
+            transform-origin: left center;
+            z-index: 1;
+        }
+        
+        /* 子分支样式 */
+        .sub-branch {
+            position: absolute;
+            width: 120px;
+            height: 40px;
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            background: rgba(255, 45, 117, 0.2);
+            border: 1px solid var(--accent-color);
+            color: white;
+            padding: 0 10px;
+            box-sizing: border-box;
+            text-align: center;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        
+        .sub-branch:hover {
+            background: rgba(255, 45, 117, 0.3);
+            white-space: normal;
+            z-index: 20;
+        }
+        
+        /* 内容面板 */
+        .content-panel {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 20, 0.9);
+            z-index: 100;
+            overflow-y: auto;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        
+        .content-panel.active {
+            display: block;
+        }
+        
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(74, 107, 255, 0.3);
+        }
+        
+        .panel-title {
+            font-size: 1.8rem;
+            color: white;
+            margin: 0;
+        }
+        
+        .close-btn {
+            font-size: 2rem;
+            color: var(--accent-color);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            transform: rotate(90deg);
+        }
+        
+        .panel-content {
+            background: rgba(26, 26, 46, 0.8);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        /* 事件样式 */
+        .event {
+            margin-bottom: 15px;
+            border-left: 3px solid var(--primary-color);
+            padding-left: 15px;
+        }
+        
+        .event-title {
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .event-details {
+            display: none;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 5px;
+            margin-top: 5px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* 重点人物按钮 */
+        .people-btn {
+            background: linear-gradient(135deg, var(--accent-color), #ff6b9d);
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .people-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 10px rgba(255, 45, 117, 0.3);
+        }
+        
+        /* 人物模态框 */
+        .people-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .people-content {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 25px;
+            border-radius: 15px;
+            width: 70%;
+            max-width: 800px;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid rgba(74, 107, 255, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .people-content::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            border-radius: 15px 15px 0 0;
+        }
+        
+        .person-item {
+            margin-bottom: 15px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .person-item:hover {
+            background: rgba(0, 0, 0, 0.3);
+            transform: translateX(5px);
+        }
+        
+        .person-details {
+            display: none;
+            margin-top: 10px;
+            padding: 10px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 5px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        /* 时间线样式 */
+        .timeline {
+            margin-top: 50px;
+            position: relative;
+            padding-left: 50px;
+        }
+        
+        .timeline-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            color: white;
+            position: relative;
+        }
+        
+        .timeline-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--secondary-color), transparent);
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 25px;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--secondary-color));
+            z-index: 1;
+        }
+        
+        .timeline-line::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: -8px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            z-index: 2;
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+            padding-left: 30px;
+            z-index: 2;
+        }
+        
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: 15px;
+            top: 5px;
+            width: 15px;
+            height: 15px;
+            background-color: var(--secondary-color);
+            border-radius: 50%;
+            z-index: 3;
+        }
+        
+        .timeline-year {
+            font-weight: bold;
+            color: var(--secondary-color);
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .timeline-event {
+            background: rgba(26, 26, 46, 0.8);
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        .timeline-event::before {
+            content: "";
+            position: absolute;
+            left: -10px;
+            top: 15px;
+            width: 0;
+            height: 0;
+            border-top: 10px solid transparent;
+            border-bottom: 10px solid transparent;
+            border-right: 10px solid rgba(26, 26, 46, 0.8);
+        }
+        
+        /* 水印样式 */
+        .watermark {
+            position: fixed;
+            right: 20px;
+            bottom: 80px; /* 调整位置避免与工具栏重叠 */
+            color: #4a6bff;
+            font-size: 12px;
+            opacity: 0.7;
+            z-index: 999;
+            text-align: right;
+            line-height: 1.5;
+            pointer-events: none;
+        }
+        
+        /* 工具栏样式 - 修改为固定在底部 */
+        .toolbar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.9);
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.3);
+            z-index: 999;
+            padding: 10px 0;
+        }
+        
+        .toolbar-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .toolbar-tools {
+            display: flex;
+            gap: 15px;
+            padding: 5px 0;
+        }
+        
+        .tool-btn {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.2rem;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .tool-btn:hover {
+            background: rgba(74, 107, 255, 0.2);
+            color: white;
+        }
+        
+        .tool-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .tool-tip {
+            position: absolute;
+            top: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--primary-color);
+            color: white;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.2s ease;
+        }
+        
+        .tool-btn:hover .tool-tip {
+            opacity: 1;
+        }
+        
+        .tool-options {
+            position: absolute;
+            bottom: 50px; /* 调整位置在工具栏上方 */
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(26, 26, 46, 0.9);
+            padding: 10px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            display: none;
+            z-index: 1001;
+            min-width: 150px;
+        }
+        
+        .tool-options.active {
+            display: block;
+        }
+        
+        .tool-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 5px 10px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        
+        .tool-option:hover {
+            background: rgba(74, 107, 255, 0.3);
+        }
+        
+        .color-preview {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 1px solid #ccc;
+        }
+        
+        .size-slider {
+            width: 100%;
+            margin: 10px 0;
+        }
+        
+        /* 画布样式 - 修改为固定定位 */
+        .canvas-layer {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 900;
+        }
+        
+        .drawing-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .central-node {
+                width: 100px;
+                height: 100px;
+                font-size: 1rem;
+            }
+            
+            .branch {
+                width: 120px;
+                height: 120px;
+                font-size: 0.9rem;
+            }
+            
+            .sub-branch {
+                width: 100px;
+                height: 35px;
+                font-size: 0.8rem;
+            }
+            
+            .people-content {
+                width: 90%;
+            }
+            
+            .mindmap {
+                height: 400px;
+            }
+            
+            .search-content {
+                width: 90%;
+            }
+            
+            .toolbar-tools {
+                gap: 10px;
+            }
+            
+            .tool-btn {
+                font-size: 1rem;
+                padding: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 画布层 - 移动到最前面 -->
+    <div class="canvas-layer">
+        <canvas id="drawingCanvas" class="drawing-canvas"></canvas>
+    </div>
+
+    <!-- 水印 -->
+    <div class="watermark">
+        老六系列产品<br>
+        版本号：20.7.8<br>
+        © 归星皓版权所有
+    </div>
+
+    <div class="container">
+        <h1>八年级上册历史科技脑图</h1>
+        
+        <!-- 搜索按钮 -->
+        <div class="search-container">
+            <button class="search-btn" onclick="openSearchModal()">
+                <i class="fas fa-search"></i> 搜索知识点
+            </button>
+        </div>
+        
+        <!-- 第一单元脑图 -->
+        <div class="tech-card">
+            <div class="unit-title" onclick="toggleMindmap('unit1')">
+                第一单元 ：<br>
+                中国开始沦为半殖民地半封建社会<br>
+            </div>
+            <div class="mindmap-container">
+                <div class="mindmap" id="unit1-mindmap">
+                    <div class="central-node" onclick="showLessonContent('unit1')">
+                        第一单元
+                    </div>
+                    <!-- 分支将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二单元脑图 -->
+        <div class="tech-card">
+            <div class="unit-title" onclick="toggleMindmap('unit2')">
+                第二单元：<br> 
+                近代化的早期探索与民族危机加剧<br>
+            </div>
+            <div class="mindmap-container">
+                <div class="mindmap" id="unit2-mindmap">
+                    <div class="central-node" onclick="showLessonContent('unit2')">
+                        第二单元
+                    </div>
+                    <!-- 分支将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第三单元脑图 -->
+        <div class="tech-card">
+            <div class="unit-title" onclick="toggleMindmap('unit3')">
+                第三单元 ：<br>
+                资产阶级民主革命与中华民国的建立<br>
+            </div>
+            <div class="mindmap-container">
+                <div class="mindmap" id="unit3-mindmap">
+                    <div class="central-node" onclick="showLessonContent('unit3')">
+                        第三单元
+                    </div>
+                    <!-- 分支将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第四单元脑图 -->
+        <div class="tech-card">
+            <div class="unit-title" onclick="toggleMindmap('unit4')">
+                第四单元： <br>
+                新民主主义革命的开始<br>
+            </div>
+            <div class="mindmap-container">
+                <div class="mindmap" id="unit4-mindmap">
+                    <div class="central-node" onclick="showLessonContent('unit4')">
+                        第四单元
+                    </div>
+                    <!-- 分支将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第五单元脑图 -->
+        <div class="tech-card">
+            <div class="unit-title" onclick="toggleMindmap('unit5')">
+                第五单元 ：<br>
+                从国共合作到国共对立<br>
+            </div>
+            <div class="mindmap-container">
+                <div class="mindmap" id="unit5-mindmap">
+                    <div class="central-node" onclick="showLessonContent('unit5')">
+                        第五单元
+                    </div>
+                    <!-- 分支将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第六单元脑图 -->
+        <div class="tech-card">
+            <div class="unit-title" onclick="toggleMindmap('unit6')">
+                第六单元： <br>
+                中华民族的抗日战争<br>
+            </div>
+            <div class="mindmap-container">
+                <div class="mindmap" id="unit6-mindmap">
+                    <div class="central-node" onclick="showLessonContent('unit6')">
+                        第六单元
+                    </div>
+                    <!-- 分支将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第七单元脑图 -->
+        <div class="tech-card">
+            <div class="unit-title" onclick="toggleMindmap('unit7')">
+                第七单元 ：<br>
+                人民解放战争<br>
+            </div>
+            <div class="mindmap-container">
+                <div class="mindmap" id="unit7-mindmap">
+                    <div class="central-node" onclick="showLessonContent('unit7')">
+                        第七单元
+                    </div>
+                    <!-- 分支将通过JavaScript动态生成 -->
+                </div>
+            </div>
+        </div>
+        
+        <!-- 近代史大事年表 -->
+        <div class="tech-card">
+            <div class="timeline-title">中国近代史大事年表</div>
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-year">1839年</div>
+                    <div class="timeline-event">林则徐虎门销烟</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1840-1842年</div>
+                    <div class="timeline-event">鸦片战争</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1842年</div>
+                    <div class="timeline-event">中英《南京条约》签订</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1851-1864年</div>
+                    <div class="timeline-event">太平天国运动</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1856-1860年</div>
+                    <div class="timeline-event">第二次鸦片战争</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">19世纪60-90年代</div>
+                    <div class="timeline-event">洋务运动</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1894-1895年</div>
+                    <div class="timeline-event">甲午中日战争</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1895年</div>
+                    <div class="timeline-event">中日《马关条约》签订</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1898年</div>
+                    <div class="timeline-event">戊戌变法(百日维新)</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1900年</div>
+                    <div class="timeline-event">义和团运动高潮；八国联军侵华</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1901年</div>
+                    <div class="timeline-event">《辛丑条约》签订</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1905年</div>
+                    <div class="timeline-event">中国同盟会成立；清政府废除科举制</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1911年</div>
+                    <div class="timeline-event">武昌起义(辛亥革命)</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1912年</div>
+                    <div class="timeline-event">中华民国成立；清帝退位；《中华民国临时约法》颁布</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1915年</div>
+                    <div class="timeline-event">新文化运动开始；护国运动开始</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1919年</div>
+                    <div class="timeline-event">五四运动</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1921年</div>
+                    <div class="timeline-event">中国共产党成立</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1924年</div>
+                    <div class="timeline-event">国民党一大召开，国共合作实现；黄埔军校建立</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1926年</div>
+                    <div class="timeline-event">北伐战争开始</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1927年</div>
+                    <div class="timeline-event">四一二反革命政变；南京国民政府建立；南昌起义；秋收起义；井冈山革命根据地建立</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1928年</div>
+                    <div class="timeline-event">井冈山会师；张学良东北易帜</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1931年</div>
+                    <div class="timeline-event">九一八事变；中华苏维埃共和国临时中央政府成立</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1934-1936年</div>
+                    <div class="timeline-event">红军长征</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1935年</div>
+                    <div class="timeline-event">遵义会议；一二·九运动</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1936年</div>
+                    <div class="timeline-event">西安事变</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1937年</div>
+                    <div class="timeline-event">七七事变(全民族抗战开始)；第二次国共合作实现；淞沪会战；南京大屠杀</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1938年</div>
+                    <div class="timeline-event">台儿庄战役；武汉会战</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1940年</div>
+                    <div class="timeline-event">百团大战</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1945年</div>
+                    <div class="timeline-event">中共七大召开；日本宣布无条件投降；重庆谈判</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1946年</div>
+                    <div class="timeline-event">全面内战爆发</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1947年</div>
+                    <div class="timeline-event">刘邓大军挺进大别山；解放区土地改革</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1948-1949年</div>
+                    <div class="timeline-event">辽沈、淮海、平津三大战役</div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-year">1949年</div>
+                    <div class="timeline-event">渡江战役；南京解放</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 工具栏 - 移动到body末尾 -->
+    <div class="toolbar" id="toolbar">
+        <div class="toolbar-container">
+            <div class="toolbar-tools">
+                <button class="tool-btn" id="penTool" title="画笔">
+                    <i class="fas fa-pen"></i>
+                    <span class="tool-tip">画笔</span>
+                    <div class="tool-options" id="penOptions">
+                        <div class="tool-option" data-color="#ff0000">
+                            <div class="color-preview" style="background-color: #ff0000;"></div>
+                            <span>红色</span>
+                        </div>
+                        <div class="tool-option" data-color="#00ff00">
+                            <div class="color-preview" style="background-color: #00ff00;"></div>
+                            <span>绿色</span>
+                        </div>
+                        <div class="tool-option" data-color="#0000ff">
+                            <div class="color-preview" style="background-color: #0000ff;"></div>
+                            <span>蓝色</span>
+                        </div>
+                        <div class="tool-option" data-color="#ffff00" data-highlighter="true">
+                            <div class="color-preview" style="background-color: #ffff00;"></div>
+                            <span>荧光笔</span>
+                        </div>
+                        <input type="range" class="size-slider" id="penSize" min="1" max="20" value="3">
+                        <div style="text-align: center; color: white; font-size: 0.8rem;">粗细: <span id="penSizeValue">3</span></div>
+                    </div>
+                </button>
+                <button class="tool-btn" id="eraserTool" title="橡皮">
+                    <i class="fas fa-eraser"></i>
+                    <span class="tool-tip">橡皮</span>
+                </button>
+                <button class="tool-btn" id="lineTool" title="直线">
+                    <i class="fas fa-slash"></i>
+                    <span class="tool-tip">直线</span>
+                </button>
+                <button class="tool-btn" id="rectTool" title="矩形">
+                    <i class="fas fa-square"></i>
+                    <span class="tool-tip">矩形</span>
+                </button>
+                <button class="tool-btn" id="clearTool" title="清屏">
+                    <i class="fas fa-trash-alt"></i>
+                    <span class="tool-tip">清屏</span>
+                </button>
+                <button class="tool-btn" id="pointerTool" title="指针">
+                    <i class="fas fa-mouse-pointer"></i>
+                    <span class="tool-tip">指针</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 课程内容面板 -->
+    <div class="content-panel" id="lessonPanel">
+        <div class="panel-header">
+            <h2 class="panel-title" id="panelLessonTitle">课程内容</h2>
+            <span class="close-btn" onclick="closeLessonPanel()">&times;</span>
+        </div>
+        <div class="panel-content" id="lessonContent">
+            <!-- 内容将通过JavaScript动态生成 -->
+        </div>
+    </div>
+    
+    <!-- 人物详细信息模态框 -->
+    <div class="people-modal" id="peopleModal">
+        <div class="people-content">
+            <span class="close-btn" onclick="closePeopleModal()">&times;</span>
+            <h3 id="modalTitle">重点人物</h3>
+            <div class="people-list" id="peopleList">
+                <!-- 人物列表将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <!-- 搜索模态框 -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-content">
+            <div class="search-header">
+                <h3 class="search-title">知识点搜索</h3>
+                <span class="search-close" onclick="closeSearchModal()">&times;</span>
+            </div>
+            <div class="search-input-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="输入要搜索的知识点...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            <div class="search-results" id="searchResults">
+                <!-- 搜索结果将通过JavaScript动态生成 -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // 课程数据
+        const lessonData = {
+            unit1: {
+                title: "第一单元 中国开始沦为半殖民地半封建社会",
+                lessons: [
+                    {
+                        title: "第1课 鸦片战争",
+                        events: [
+                            {
+                                title: "虎门销烟 (1839年)",
+                                details: `
+                                    <p>背景：英国为扭转贸易逆差向中国走私鸦片，导致白银外流、军队战斗力下降</p>
+                                    <p>过程：林则徐在广东虎门海滩当众销毁鸦片110多万公斤</p>
+                                    <p>意义：显示了中华民族反抗外来侵略的坚强意志，林则徐成为民族英雄</p>
+                                    <p class="significance">影响：成为鸦片战争的导火线</p>
+                                `,
+                                people: ["虎门销烟"]
+                            },
+                            {
+                                title: "鸦片战争 (1840-1842年)",
+                                details: `
+                                    <p>原因：英国为打开中国市场，倾销商品，掠夺原料</p>
+                                    <p>过程：英军从广东北上，攻占定海、天津、镇江等地</p>
+                                    <p>抗争：关天培(虎门)、葛云飞(定海)、陈化成(吴淞)等英勇抵抗</p>
+                                    <p>结果：清政府战败，签订《南京条约》</p>
+                                `,
+                                people: ["鸦片战争"]
+                            },
+                            {
+                                title: "《南京条约》签订 (1842年)",
+                                details: `
+                                    <p>主要内容：</p>
+                                    <ul>
+                                        <li>割香港岛给英国</li>
+                                        <li>赔款2100万银元</li>
+                                        <li>开放广州、厦门、福州、宁波、上海五处为通商口岸</li>
+                                        <li>英商进出口货物缴纳的税款，中国须同英国商定</li>
+                                    </ul>
+                                    <p class="significance">影响：中国开始沦为半殖民地半封建社会，是中国近代史的开端</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第2课 第二次鸦片战争",
+                        events: [
+                            {
+                                title: "第二次鸦片战争 (1856-1860年)",
+                                details: `
+                                    <p>原因：英法为进一步打开中国市场，扩大侵略权益</p>
+                                    <p>借口："亚罗号事件"(英)、"马神甫事件"(法)</p>
+                                    <p>过程：英法联军攻占广州、天津、北京等地</p>
+                                    <p>罪行：1860年火烧圆明园</p>
+                                `,
+                                people: ["第二次鸦片战争"]
+                            },
+                            {
+                                title: "不平等条约签订",
+                                details: `
+                                    <p>《天津条约》(1858年)：外国公使进驻北京，增开10处通商口岸，外国商船军舰可在长江各口岸自由航行</p>
+                                    <p>《北京条约》(1860年)：承认《天津条约》有效，增开天津为商埠，割九龙司地方一区给英国</p>
+                                    <p>俄国通过不平等条约割占中国东北西北150多万平方公里领土</p>
+                                    <p class="significance">影响：中国半殖民地化程度进一步加深</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第3课 太平天国运动",
+                        events: [
+                            {
+                                title: "金田起义 (1851年)",
+                                details: `
+                                    <p>背景：鸦片战争后社会矛盾激化，洪秀全创立拜上帝会</p>
+                                    <p>过程：1851年洪秀全在广西桂平金田村发动起义，建号太平天国</p>
+                                    <p>发展：永安建制(初建政权)→定都天京(1853年，改南京为天京)</p>
+                                `,
+                                people: ["太平天国运动"]
+                            },
+                            {
+                                title: "《天朝田亩制度》颁布",
+                                details: `
+                                    <p>内容：废除封建土地所有制，按人口平均分配土地</p>
+                                    <p>评价：反映农民对土地的渴望，但带有空想色彩难以实行</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "太平天国抗击洋枪队",
+                                details: `
+                                    <p>1860年太平军在青浦大败洋枪队</p>
+                                    <p>1862年在浙江慈溪击毙洋枪队头目华尔</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "天京陷落 (1864年)",
+                                details: `
+                                    <p>转折点：1856年天京事变(由盛转衰)</p>
+                                    <p>后期：洪仁玕提出《资政新篇》(中国最早的发展资本主义方案)</p>
+                                    <p>失败原因：农民阶级局限性；中外反动势力联合镇压</p>
+                                    <p class="significance">意义：中国历史上规模最大的农民战争，沉重打击了清朝统治和外国侵略势力</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    }
+                ]
+            },
+            unit2: {
+                title: "第二单元 近代化的早期探索与民族危机加剧",
+                lessons: [
+                    {
+                        title: "第4课 洋务运动和边疆危机",
+                        events: [
+                            {
+                                title: "洋务运动 (19世纪60-90年代)",
+                                details: `
+                                    <p>背景：第二次鸦片战争后，清政府内忧外患</p>
+                                    <p>目的：维护清朝统治</p>
+                                    <p>口号：前期"自强"，后期"求富"</p>
+                                    <p>代表人物：中央-奕䜣；地方-曾国藩、李鸿章、左宗棠、张之洞</p>
+                                    <p>主要内容：</p>
+                                    <ul>
+                                        <li>创办军事工业：安庆内军械所、江南制造总局、福州船政局</li>
+                                        <li>创办民用工业：轮船招商局、汉阳铁厂、湖北织布局</li>
+                                        <li>建立新式海陆军：组建北洋、南洋、福建、广东四支海军</li>
+                                        <li>兴办新式教育：京师同文馆(近代第一所新式学堂)、派遣留学生</li>
+                                    </ul>
+                                    <p class="significance">评价：中国历史上第一次近代化运动，客观上促进民族资本主义产生，但没有使中国走上富强道路</p>
+                                `,
+                                people: ["洋务运动"]
+                            },
+                            {
+                                title: "边疆危机",
+                                details: `
+                                    <p>西北：阿古柏侵占新疆，俄国占领伊犁</p>
+                                    <p>东南：美日侵略台湾</p>
+                                    <p>西南：法国侵略越南并威胁中国</p>
+                                    <p>左宗棠收复新疆(1875-1878年)，采取"先北后南，缓进急战"策略</p>
+                                    <p>1884年清政府在新疆设立行省</p>
+                                `,
+                                people: ["边疆危机"]
+                            },
+                            {
+                                title: "中法战争 (1883-1885年)",
+                                details: `
+                                    <p>过程：台湾刘铭传抗法、冯子材取得镇南关大捷</p>
+                                    <p>结果：中国"不败而败"，签订《中法新约》，法国侵略势力伸向中国西南</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第5课 甲午中日战争与列强瓜分中国狂潮",
+                        events: [
+                            {
+                                title: "甲午中日战争 (1894-1895年)",
+                                details: `
+                                    <p>背景：日本明治维新后制定"大陆政策"，企图侵略中国</p>
+                                    <p>导火线：1894年朝鲜东学党起义</p>
+                                    <p>主要战役：</p>
+                                    <ul>
+                                        <li>丰岛海战(战争开始)</li>
+                                        <li>平壤战役(左宝贵牺牲)</li>
+                                        <li>黄海海战(邓世昌壮烈殉国)</li>
+                                        <li>辽东战役(旅顺大屠杀)</li>
+                                        <li>威海卫战役(北洋舰队全军覆没)</li>
+                                    </ul>
+                                    <p>结果：清政府战败，签订《马关条约》</p>
+                                `,
+                                people: ["甲午中日战争"]
+                            },
+                            {
+                                title: "《马关条约》签订 (1895年)",
+                                details: `
+                                    <p>主要内容：</p>
+                                    <ul>
+                                        <li>割辽东半岛、台湾全岛及所有附属各岛屿、澎湖列岛给日本</li>
+                                        <li>赔偿日本军费白银2亿两</li>
+                                        <li>开放沙市、重庆、苏州、杭州为商埠</li>
+                                        <li>允许日本在通商口岸开设工厂</li>
+                                    </ul>
+                                    <p class="significance">影响：大大加深了中国半殖民地化程度，刺激了列强瓜分中国的野心</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "列强瓜分中国狂潮",
+                                details: `
+                                    <p>三国干涉还辽：俄德法迫使日本归还辽东半岛</p>
+                                    <p>划分势力范围：俄国(东北)、德国(山东)、英国(长江流域)、法国(两广云南)、日本(福建)</p>
+                                    <p>强租租借地：胶州湾(德)、旅顺大连(俄)、威海卫和九龙(英)、广州湾(法)</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第6课 戊戌变法",
+                        events: [
+                            {
+                                title: "公车上书 (1895年)",
+                                details: `
+                                    <p>背景：《马关条约》签订消息传来，群情激愤</p>
+                                    <p>过程：康有为、梁启超联合1300多名举人上书光绪帝，拒和、迁都、变法</p>
+                                    <p>意义：拉开了变法维新运动的序幕</p>
+                                `,
+                                people: ["戊戌变法"]
+                            },
+                            {
+                                title: "维新变法运动开展",
+                                details: `
+                                    <p>组织学会：强学会、保国会等</p>
+                                    <p>创办报刊：《时务报》(梁启超)、《国闻报》(严复)</p>
+                                    <p>宣传思想：主张兴民权、设议院，实行君主立宪制</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "百日维新 (1898年6月11日-9月21日)",
+                                details: `
+                                    <p>开始：光绪帝颁布"明定国是"诏书，宣布变法</p>
+                                    <p>主要内容：</p>
+                                    <ul>
+                                        <li>经济：鼓励私人兴办工矿企业</li>
+                                        <li>政治：裁撤冗官冗员，允许官民上书言事</li>
+                                        <li>文化：废除八股，改试策论，开办新式学堂</li>
+                                        <li>军事：裁减绿营，训练新式军队</li>
+                                    </ul>
+                                    <p>结果：慈禧太后发动政变，囚禁光绪帝，废除新政(除京师大学堂外)</p>
+                                    <p class="significance">意义：在思想文化方面产生了广泛而持久的影响</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第7课 义和团运动和八国联军侵华",
+                        events: [
+                            {
+                                title: "义和团运动 (1898-1900年)",
+                                details: `
+                                    <p>背景：帝国主义侵略加深，民族矛盾激化</p>
+                                    <p>口号："扶清灭洋"</p>
+                                    <p>性质：反帝爱国的农民运动</p>
+                                    <p>主要活动：抗击八国联军，围攻外国使馆和教堂</p>
+                                    <p>结果：在中外反动势力联合镇压下失败</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "八国联军侵华 (1900年)",
+                                details: `
+                                    <p>目的：镇压义和团运动，扩大侵略权益</p>
+                                    <p>参与国：英、美、俄、日、法、德、意、奥</p>
+                                    <p>过程：攻占天津、北京，慈禧太后携光绪帝西逃</p>
+                                    <p>罪行：烧杀抢掠，犯下滔天罪行</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "《辛丑条约》签订 (1901年)",
+                                details: `
+                                    <p>主要内容：</p>
+                                    <ul>
+                                        <li>赔款白银4.5亿两，分39年还清，本息共计9.8亿两</li>
+                                        <li>清政府保证严禁人民参加反帝活动</li>
+                                        <li>拆毁大沽炮台，允许外国军队驻扎北京到山海关铁路沿线要地</li>
+                                        <li>划定北京东交民巷为使馆界，不准中国人居住</li>
+                                        <li>改总理衙门为外务部，班列六部之前</li>
+                                    </ul>
+                                    <p class="significance">影响：清政府完全成为帝国主义统治中国的工具，中国完全沦为半殖民地半封建社会</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    }
+                ]
+            },
+            unit3: {
+                title: "第三单元 资产阶级民主革命与中华民国的建立",
+                lessons: [
+                    {
+                        title: "第8课 中国同盟会",
+                        events: [
+                            {
+                                title: "孙中山早期革命活动",
+                                details: `
+                                    <p>1894年：在檀香山成立兴中会，提出"振兴中华"口号</p>
+                                    <p>1895年：准备广州起义，失败后流亡海外</p>
+                                    <p>1900年：发动惠州起义</p>
+                                `,
+                                people: ["孙中山"]
+                            },
+                            {
+                                title: "革命思想的传播",
+                                details: `
+                                    <p>代表人物：章炳麟、邹容、陈天华</p>
+                                    <p>重要著作：《驳康有为论革命书》(章炳麟)、《革命军》(邹容)、《猛回头》《警世钟》(陈天华)</p>
+                                    <p>主要内容：宣传民主革命思想，号召推翻清朝统治</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "中国同盟会成立 (1905年)",
+                                details: `
+                                    <p>地点：日本东京</p>
+                                    <p>领导人：孙中山为总理</p>
+                                    <p>纲领："驱除鞑虏，恢复中华，创立民国，平均地权"</p>
+                                    <p>机关报：《民报》</p>
+                                    <p>性质：第一个全国规模的、统一的资产阶级革命政党</p>
+                                    <p>意义：使革命派有了统一的领导和明确的奋斗目标，推动了全国革命运动的发展</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "三民主义提出",
+                                details: `
+                                    <p>民族主义：驱除鞑虏，恢复中华(推翻清王朝统治)</p>
+                                    <p>民权主义：创立民国(建立资产阶级民主共和国)</p>
+                                    <p>民生主义：平均地权(解决土地问题)</p>
+                                    <p>意义：成为孙中山领导资产阶级革命的指导思想</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第9课 辛亥革命",
+                        events: [
+                            {
+                                title: "武装起义",
+                                details: `
+                                    <p>萍浏醴起义(1906年)：同盟会成立后第一次武装起义</p>
+                                    <p>安庆起义(1907年)：徐锡麟、秋瑾领导</p>
+                                    <p>广西镇南关起义(1907年)：孙中山、黄兴领导</p>
+                                    <p>黄花岗起义(1911年)：影响最大的起义，七十二烈士牺牲</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "武昌起义 (1911年10月10日)",
+                                details: `
+                                    <p>背景：四川保路运动兴起，湖北新军中革命党人活跃</p>
+                                    <p>过程：革命党人在武昌发动起义，占领武汉三镇</p>
+                                    <p>结果：成立湖北军政府，推举黎元洪为都督</p>
+                                    <p>发展：各省纷纷响应，宣布独立</p>
+                                    <p class="significance">意义：掀起了辛亥革命的高潮</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "中华民国建立 (1912年1月1日)",
+                                details: `
+                                    <p>孙中山在南京就任临时大总统</p>
+                                    <p>定国号为"中华民国"，改用公历，以1912年为民国元年</p>
+                                    <p>颁布《中华民国临时约法》</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "《中华民国临时约法》颁布",
+                                details: `
+                                    <p>主要内容：</p>
+                                    <ul>
+                                        <li>中华民国的主权属于全体国民</li>
+                                        <li>国民一律平等，享有人身、言论等自由和权利</li>
+                                        <li>参议院行使立法权，临时大总统行使行政权，司法独立</li>
+                                        <li>实行责任内阁制</li>
+                                    </ul>
+                                    <p>性质：中国历史上第一部具有资产阶级共和国宪法性质的重要文件</p>
+                                    <p>意义：肯定了资产阶级民主共和制度和民主自由原则</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "清帝退位 (1912年2月12日)",
+                                details: `
+                                    <p>过程：袁世凯逼迫清帝溥仪退位</p>
+                                    <p>意义：宣告了中国两千多年君主专制制度的终结</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "袁世凯窃取革命果实",
+                                details: `
+                                    <p>背景：帝国主义支持袁世凯，革命党人妥协</p>
+                                    <p>过程：</p>
+                                    <ul>
+                                        <li>1912年2月13日，孙中山提出辞职</li>
+                                        <li>1912年2月15日，临时参议院选举袁世凯为临时大总统</li>
+                                        <li>1912年3月，袁世凯在北京就职</li>
+                                        <li>1912年4月，临时政府迁往北京</li>
+                                    </ul>
+                                    <p class="significance">辛亥革命的意义：</p>
+                                    <ul>
+                                        <li>推翻了清王朝的反动统治，宣告了中国两千多年君主专制制度的终结</li>
+                                        <li>开创了完全意义上的近代民族民主革命</li>
+                                        <li>打开了中国进步潮流的闸门，使民主共和观念深入人心</li>
+                                        <li>局限性：没有改变中国半殖民地半封建的社会性质</li>
+                                    </ul>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第10课 帝制复辟与军阀割据",
+                        events: [
+                            {
+                                title: "袁世凯复辟帝制",
+                                details: `
+                                    <p>1914年：袁世凯解散国会，废除《临时约法》，颁布《中华民国约法》，实行总统制</p>
+                                    <p>1915年：接受日本"二十一条"大部分内容，换取日本对其称帝支持</p>
+                                    <p>1915年底：宣布改中华民国为中华帝国，年号"洪宪"，准备登基</p>
+                                    <p class="significance">二十一条主要内容：承认日本接管德国在山东的权益；承认日本在"南满"和蒙古的特殊权利；中日合办汉冶萍公司；中国沿海港湾岛屿不得租借或割让他国；中国政府须聘用日本人为顾问等</p>
+                                `,
+                                people: ["袁世凯复辟"]
+                            },
+                            {
+                                title: "护国战争 (1915-1916年)",
+                                details: `
+                                    <p>起因：袁世凯复辟帝制，违背民主共和</p>
+                                    <p>过程：1915年底，蔡锷、李烈钧、唐继尧在云南宣布独立，组织护国军北上讨袁</p>
+                                    <p>结果：1916年3月袁世凯被迫取消帝制，6月在绝望中死去</p>
+                                    <p class="significance">意义：粉碎了袁世凯的皇帝梦，维护了共和制度</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "军阀割据局面形成",
+                                details: `
+                                    <p>北洋军阀分裂：</p>
+                                    <ul>
+                                        <li>直系(冯国璋、曹锟)：控制直隶、江苏、江西、湖北</li>
+                                        <li>皖系(段祺瑞)：控制安徽、浙江、山东、福建、陕西</li>
+                                        <li>奉系(张作霖)：控制东北</li>
+                                    </ul>
+                                    <p>其他军阀：滇系(唐继尧)、桂系(陆荣廷)等</p>
+                                    <p>影响：军阀连年混战，国家陷入动乱</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "护法运动 (1917-1918年)",
+                                details: `
+                                    <p>起因：段祺瑞拒绝恢复《临时约法》和国会</p>
+                                    <p>过程：孙中山在广州组织护法军政府，任大元帅，联合西南军阀讨伐段祺瑞</p>
+                                    <p>结果：西南军阀与北洋军阀妥协，孙中山辞职，护法运动失败</p>
+                                    <p class="significance">意义：表明军阀不可靠，孙中山认识到必须建立自己的革命武装</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "民族工业短暂春天",
+                                details: `
+                                    <p>原因：</p>
+                                    <ul>
+                                        <li>辛亥革命后，南京临时政府奖励实业</li>
+                                        <li>一战期间(1914-1918)，欧洲列强暂时放松对华经济侵略</li>
+                                    </ul>
+                                    <p>表现：1912-1919年新建厂矿600多家，新增资本1.3亿多元</p>
+                                    <p>主要行业：纺织、面粉等轻工业发展最快</p>
+                                    <p>局限：战后列强卷土重来，民族工业很快萧条</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    }
+                ]
+            },
+            unit4: {
+                title: "第四单元 新民主主义革命的开始",
+                lessons: [
+                    {
+                        title: "第11课 五四运动",
+                        events: [
+                            {
+                                title: "新文化运动 (1915年开始)",
+                                details: `
+                                    <p>背景：袁世凯掀起尊孔复古逆流；民族资本主义发展，资产阶级要求民主政治</p>
+                                    <p>开始标志：1915年陈独秀在上海创办《青年杂志》(后改名《新青年》)</p>
+                                    <p>口号：民主(德先生)与科学(赛先生)</p>
+                                    <p>主要内容：</p>
+                                    <ul>
+                                        <li>提倡民主，反对专制</li>
+                                        <li>提倡科学，反对迷信</li>
+                                        <li>提倡新道德，反对旧道德</li>
+                                        <li>提倡新文学，反对旧文学</li>
+                                    </ul>
+                                    <p>发展：俄国十月革命后，开始宣传马克思主义</p>
+                                    <p>意义：</p>
+                                    <ul>
+                                        <li>动摇了封建道德礼教的统治地位</li>
+                                        <li>为五四运动起了思想宣传和铺垫作用</li>
+                                        <li>为马克思主义在中国的传播创造了条件</li>
+                                    </ul>
+                                `,
+                                people: ["新文化运动"]
+                            },
+                            {
+                                title: "五四运动 (1919年)",
+                                details: `
+                                    <p>导火线：巴黎和会上中国外交失败(将德国在山东的特权转让给日本)</p>
+                                    <p>过程：</p>
+                                    <ul>
+                                        <li>第一阶段(5月4日-6月初)：中心在北京，主力是学生，口号"外争主权，内除国贼"等</li>
+                                        <li>第二阶段(6月初以后)：中心在上海，主力是工人，工人阶级登上政治舞台</li>
+                                    </ul>
+                                    <p>结果：</p>
+                                    <ul>
+                                        <li>北洋政府释放被捕学生</li>
+                                        <li>罢免曹汝霖、章宗祥、陆宗舆的职务</li>
+                                        <li>中国代表拒绝在巴黎和约上签字</li>
+                                    </ul>
+                                    <p class="significance">意义：</p>
+                                    <ul>
+                                        <li>是一次彻底地反对帝国主义和封建主义的爱国运动</li>
+                                        <li>中国工人阶级开始登上政治舞台</li>
+                                        <li>促进了马克思主义在中国的传播</li>
+                                        <li>是中国新民主主义革命的开端</li>
+                                    </ul>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第12课 中国共产党诞生",
+                        events: [
+                            {
+                                title: "马克思主义的传播",
+                                details: `
+                                    <p>李大钊：1918年发表《庶民的胜利》《布尔什维主义的胜利》，1919年发表《我的马克思主义观》</p>
+                                    <p>方式：创办报刊、组织研究会、翻译著作</p>
+                                    <p>影响：为中国共产党的成立奠定了思想基础</p>
+                                `,
+                                people: ["马克思主义传播"]
+                            },
+                            {
+                                title: "共产党早期组织的建立",
+                                details: `
+                                    <p>1920年8月：陈独秀在上海建立第一个共产党早期组织</p>
+                                    <p>随后：北京、武汉、长沙、济南、广州等地及旅日、旅法华人中相继建立共产党早期组织</p>
+                                    <p>活动：宣传马克思主义，组织工人运动</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "中共一大召开 (1921年7月)",
+                                details: `
+                                    <p>地点：上海→浙江嘉兴南湖</p>
+                                    <p>代表：毛泽东、董必武等13人，代表全国50多名党员</p>
+                                    <p>内容：</p>
+                                    <ul>
+                                        <li>确定党的名称为"中国共产党"</li>
+                                        <li>党的奋斗目标是推翻资产阶级政权，建立无产阶级专政，实现共产主义</li>
+                                        <li>中心工作是领导和组织工人运动</li>
+                                        <li>成立中央局，陈独秀任书记</li>
+                                    </ul>
+                                    <p class="significance">意义：中国共产党的诞生是中国历史上开天辟地的大事，中国革命的面貌从此焕然一新</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "中共二大召开 (1922年7月)",
+                                details: `
+                                    <p>主要内容：</p>
+                                    <ul>
+                                        <li>制定党的最低纲领：打倒军阀，推翻国际帝国主义的压迫，统一中国为真正的民主共和国</li>
+                                        <li>最高纲领：实现共产主义</li>
+                                    </ul>
+                                    <p>意义：第一次明确提出彻底的反帝反封建的民主革命纲领</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "全国工人运动的高涨",
+                                details: `
+                                    <p>领导机构：中国劳动组合书记部</p>
+                                    <p>高潮：1923年京汉铁路工人大罢工(二七惨案)</p>
+                                    <p>教训：必须团结一切可能的同盟者，才能战胜强大的敌人</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    }
+                ]
+            },
+            unit5: {
+                title: "第五单元 从国共合作到国共对立",
+                lessons: [
+                    {
+                        title: "第13课 国共合作与北伐战争",
+                        events: [
+                            {
+                                title: "国民党一大召开 (1924年1月)",
+                                details: `
+                                    <p>地点：广州</p>
+                                    <p>内容：</p>
+                                    <ul>
+                                        <li>重新解释三民主义，发展为"新三民主义"</li>
+                                        <li>确定联俄、联共、扶助农工三大政策</li>
+                                        <li>同意共产党员以个人身份加入国民党</li>
+                                    </ul>
+                                    <p>意义：标志着国共两党合作的正式建立</p>
+                                `,
+                                people: ["国共合作"]
+                            },
+                            {
+                                title: "黄埔军校建立 (1924年5月)",
+                                details: `
+                                    <p>全称：中国国民党陆军军官学校</p>
+                                    <p>地点：广州黄埔</p>
+                                    <p>领导人：孙中山任总理，蒋介石任校长，周恩来任政治部主任</p>
+                                    <p>特点：实行政治教育和军事训练并重的方针</p>
+                                    <p>作用：培养了大量军事政治人才，为国民革命军的建立和北伐战争作了准备</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "北伐战争 (1926-1927年)",
+                                details: `
+                                    <p>目的：推翻北洋军阀统治，统一全国</p>
+                                    <p>对象：吴佩孚、孙传芳、张作霖</p>
+                                    <p>主要战场：湖南、湖北</p>
+                                    <p>重要战役：汀泗桥战役、贺胜桥战役</p>
+                                    <p>结果：北伐军从珠江流域打到长江流域，基本消灭了吴佩孚、孙传芳的主力</p>
+                                    <p>胜利原因：</p>
+                                    <ul>
+                                        <li>国共合作，共同推进</li>
+                                        <li>北伐军英勇作战，共产党员和共青团员先锋模范作用</li>
+                                        <li>工农群众的大力支持</li>
+                                    </ul>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "工农革命运动高涨",
+                                details: `
+                                    <p>农民运动：湖南、湖北农村大革命，毛泽东发表《湖南农民运动考察报告》</p>
+                                    <p>工人运动：上海工人三次武装起义(1927年3月第三次起义胜利)</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第14课 毛泽东开辟井冈山道路",
+                        events: [
+                            {
+                                title: "国民党右派叛变革命",
+                                details: `
+                                    <p>1927年4月12日：蒋介石在上海发动四一二反革命政变</p>
+                                    <p>1927年7月15日：汪精卫在武汉召开"分共会议"</p>
+                                    <p>结果：第一次国共合作破裂，国民革命失败</p>
+                                `,
+                                people: ["国民党右派"]
+                            },
+                            {
+                                title: "南京国民政府成立 (1927年4月)",
+                                details: `
+                                    <p>性质：代表大地主大资产阶级利益的反动政权</p>
+                                    <p>政策：对外投靠帝国主义，对内镇压人民革命</p>
+                                    <p>1928年：张学良宣布"东北易帜"，南京国民政府在名义上统一全国</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "武装反抗国民党反动统治",
+                                details: `
+                                    <p>南昌起义(1927年8月1日)：</p>
+                                    <ul>
+                                        <li>领导人：周恩来、贺龙、叶挺、朱德、刘伯承</li>
+                                        <li>意义：打响了武装反抗国民党反动统治的第一枪，是中国共产党独立领导武装斗争、创建人民军队的开始</li>
+                                    </ul>
+                                    <p>八七会议(1927年8月7日)：</p>
+                                    <ul>
+                                        <li>内容：通过土地革命和武装反抗国民党反动统治的总方针；毛泽东提出"政权是由枪杆子中取得"的著名论断</li>
+                                        <li>意义：给正处于思想混乱和组织涣散的中国共产党指明了新的出路</li>
+                                    </ul>
+                                    <p>秋收起义(1927年9月)：</p>
+                                    <ul>
+                                        <li>领导人：毛泽东</li>
+                                        <li>特点：打出"工农革命军"的旗帜</li>
+                                        <li>结果：进攻长沙受挫，转向敌人统治力量薄弱的山区</li>
+                                    </ul>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "井冈山革命根据地建立",
+                                details: `
+                                    <p>1927年10月：毛泽东率领起义部队到达井冈山，创建第一个农村革命根据地</p>
+                                    <p>1928年4月：朱德、陈毅率领南昌起义余部和湘南农民武装到达井冈山，与毛泽东会师</p>
+                                    <p>合编为中国工农红军第四军，朱德任军长，毛泽东任党代表</p>
+                                    <p>意义：开辟了农村包围城市、武装夺取政权的革命道路</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第15课 中国工农红军长征与遵义会议",
+                        events: [
+                            {
+                                title: "红军和革命根据地的发展",
+                                details: `
+                                    <p>到1930年：全国建立起大小十几块革命根据地</p>
+                                    <p>中央革命根据地：最大最巩固，由赣南、闽西根据地发展而来</p>
+                                    <p>1931年冬：中华苏维埃共和国临时中央政府成立，定都瑞金，毛泽东当选为主席</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "红军长征 (1934年10月-1936年10月)",
+                                details: `
+                                    <p>原因：第五次反"围剿"失败</p>
+                                    <p>开始：1934年10月，中央红军从瑞金出发</p>
+                                    <p>遵义会议(1935年1月)：</p>
+                                    <ul>
+                                        <li>内容：集中全力纠正博古等人在军事上和组织上"左"的错误；肯定毛泽东的正确军事主张；选举毛泽东为中央政治局常委</li>
+                                        <li>意义：开始确立以毛泽东为主要代表的马克思主义正确路线在中共中央的领导地位；在极其危急的情况下，挽救了党，挽救了红军，挽救了中国革命；是中国共产党历史上一个生死攸关的转折点</li>
+                                    </ul>
+                                    <p>经过：四渡赤水→巧渡金沙江→强渡大渡河→飞夺泸定桥→翻雪山→过草地</p>
+                                    <p>会师：</p>
+                                    <ul>
+                                        <li>1935年10月，中央红军到达吴起镇，与陕北红军会师</li>
+                                        <li>1936年10月，红二、四方面军与红一方面军在甘肃会宁会师，长征胜利结束</li>
+                                    </ul>
+                                    <p>意义：</p>
+                                    <ul>
+                                        <li>粉碎了国民党反动派消灭红军的企图</li>
+                                        <li>保存了党和红军的基干力量</li>
+                                        <li>使中国革命转危为安</li>
+                                        <li>播下了革命种子，铸就了长征精神</li>
+                                    </ul>
+                                `,
+                                people: ["红军长征"]
+                            }
+                        ]
+                    }
+                ]
+            },
+            unit6: {
+                title: "第六单元 中华民族的抗日战争",
+                lessons: [
+                    {
+                        title: "第16课 从九一八事变到西安事变",
+                        events: [
+                            {
+                                title: "九一八事变 (1931年9月18日)",
+                                details: `
+                                    <p>经过：日本关东军炸毁沈阳北郊柳条湖附近南满铁路的一段路轨，反诬中国军队破坏，并以此为借口突然袭击中国东北军驻地北大营，炮轰沈阳城</p>
+                                    <p>结果：由于蒋介石实行不抵抗政策，东北三省沦陷</p>
+                                    <p>影响：成为中国人民抗日战争的起点，揭开了世界反法西斯战争的序幕</p>
+                                `,
+                                people: ["九一八事变"]
+                            },
+                            {
+                                title: "东北抗日斗争",
+                                details: `
+                                    <p>抗日义勇军：东北各族民众与未撤走的东北军爱国官兵组织</p>
+                                    <p>抗日游击队：中国共产党派杨靖宇等在东北组织</p>
+                                    <p>1936年：东北各抗日部队改编为东北抗日联军</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "华北危机与一二·九运动",
+                                details: `
+                                    <p>华北危机：1935年下半年，日本策动"华北自治运动"</p>
+                                    <p>一二·九运动(1935年12月9日)：</p>
+                                    <ul>
+                                        <li>口号："打倒日本帝国主义""反对华北自治""停止内战，一致抗日"</li>
+                                        <li>意义：揭露了日本侵略者企图吞并华北的阴谋，打击了国民政府对日妥协的政策，促进了全国抗日救亡运动新高潮的到来</li>
+                                    </ul>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "西安事变 (1936年12月12日)",
+                                details: `
+                                    <p>背景：中日民族矛盾上升为主要矛盾；中国共产党提出建立抗日民族统一战线的主张；蒋介石坚持"攘外必先安内"的政策</p>
+                                    <p>经过：张学良、杨虎城在西安扣押蒋介石，实行"兵谏"</p>
+                                    <p>结果：中国共产党从全民族利益出发，主张和平解决，派周恩来等到西安参加谈判，蒋介石被迫接受停止内战、联共抗日等条件</p>
+                                    <p class="significance">意义：西安事变的和平解决，揭开了国共两党由内战到联合抗日的序幕，成为扭转时局的关键。从此，十年内战基本结束，抗日民族统一战线初步形成</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第17课 七七事变与全民族抗战",
+                        events: [
+                            {
+                                title: "七七事变 (1937年7月7日)",
+                                details: `
+                                    <p>经过：日军以军事演习中一名士兵失踪为借口，要求进入宛平城搜查遭拒，随即炮轰我军防地，中国守军奋起反击</p>
+                                    <p>牺牲将领：赵登禹、佟麟阁</p>
+                                    <p class="significance">影响：标志着中国全民族抗战的开始</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "第二次国共合作实现",
+                                details: `
+                                    <p>红军改编：</p>
+                                    <ul>
+                                        <li>中国工农红军主力改编为国民革命军第八路军(八路军)，朱德任总指挥，彭德怀任副总指挥</li>
+                                        <li>南方八省的游击队改编为国民革命军新编第四军(新四军)，叶挺任军长</li>
+                                    </ul>
+                                    <p>正式建立：1937年9月，国民党公布了中共中央提交的国共合作宣言，蒋介石发表谈话，实际上承认中国共产党的合法地位</p>
+                                    <p>意义：以国共为主导的抗日民族统一战线正式建立，国共团结御侮、全民族抗战的局面开始形成</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "淞沪会战 (1937年8月-11月)",
+                                details: `
+                                    <p>经过：1937年8月13日，日军进攻上海，中国军队奋起抵抗</p>
+                                    <p>结果：上海失陷</p>
+                                    <p>意义：打破了日本3个月灭亡中国的迷梦，激发了全国人民的斗志</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "南京大屠杀 (1937年12月)",
+                                details: `
+                                    <p>经过：日军占领南京后，进行了长达6周的大屠杀</p>
+                                    <p>遇难人数：30万人以上</p>
+                                    <p>启示：铭记历史，珍爱和平，警惕日本军国主义复活</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第18课 正面战场和敌后战场的抗战",
+                        events: [
+                            {
+                                title: "正面战场的抗战",
+                                details: `
+                                    <p>台儿庄战役(1938年3月-4月)：</p>
+                                    <ul>
+                                        <li>指挥者：李宗仁</li>
+                                        <li>意义：抗战以来中国正面战场取得的最大的一场胜仗</li>
+                                    </ul>
+                                    <p>武汉会战(1938年6月-10月)：</p>
+                                    <ul>
+                                        <li>结果：武汉失守</li>
+                                        <li>意义：抗日战争进入相持阶段</li>
+                                    </ul>
+                                    <p>第三次长沙会战(1941年底-1942年初)：</p>
+                                    <ul>
+                                        <li>意义：在国内外产生了积极影响</li>
+                                    </ul>
+                                `,
+                                people: ["正面战场"]
+                            },
+                            {
+                                title: "敌后战场的抗战",
+                                details: `
+                                    <p>平型关大捷(1937年9月)：</p>
+                                    <ul>
+                                        <li>指挥者：林彪</li>
+                                        <li>意义：全民族抗战以来中国军队取得的第一个胜利</li>
+                                    </ul>
+                                    <p>抗日根据地的建立：</p>
+                                    <ul>
+                                        <li>晋察冀、晋绥、晋冀豫、山东、苏南等抗日根据地</li>
+                                        <li>延安成为敌后战场的战略总后方</li>
+                                    </ul>
+                                    <p>百团大战(1940年8月-1941年1月)：</p>
+                                    <ul>
+                                        <li>指挥者：彭德怀</li>
+                                        <li>目标：破袭日军交通线，摧毁敌人交通线两侧及抗日根据地内的日伪据点</li>
+                                        <li>意义：有力打击了日军的侵略气焰，提高了共产党和八路军的威望，振奋了全国军民争取抗战胜利的信心</li>
+                                    </ul>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第19课 抗日战争的胜利",
+                        events: [
+                            {
+                                title: "全民族坚持抗战",
+                                details: `
+                                    <p>日本改变策略：对国民党进行政治诱降，对共产党领导的抗日根据地进行"扫荡"</p>
+                                    <p>国民党：汪精卫叛国投敌，在南京建立伪国民政府；蒋介石集团继续抗日，但反共倾向增长</p>
+                                    <p>共产党：坚持抗战，在各抗日根据地掀起大生产运动</p>
+                                    <p>各民族、各党派、各政治派别求同存异，共同抗敌</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "中共七大召开 (1945年4月)",
+                                details: `
+                                    <p>地点：延安</p>
+                                    <p>内容：</p>
+                                    <ul>
+                                        <li>毛泽东作《论联合政府》的政治报告</li>
+                                        <li>制定了党的政治路线：放手发动群众，壮大人民力量，在中国共产党的领导下，打败日本侵略者，解放全国人民，建立一个新民主主义的中国</li>
+                                        <li>确立毛泽东思想为党的指导思想</li>
+                                        <li>选举产生以毛泽东为首的中央委员会</li>
+                                    </ul>
+                                    <p>意义：为争取抗日战争的最后胜利准备了条件，并为中国共产党和中国人民指明了战后的奋斗方向</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "抗日战争的胜利",
+                                details: `
+                                    <p>背景：</p>
+                                    <ul>
+                                        <li>1945年8月6日和9日，美国向日本广岛和长崎各投下一枚原子弹</li>
+                                        <li>1945年8月8日，苏联政府对日宣战，次日苏联红军出兵中国东北</li>
+                                        <li>1945年8月9日，毛泽东发表《对日寇的最后一战》声明</li>
+                                    </ul>
+                                    <p>日本投降：1945年8月15日，日本天皇宣布无条件投降；9月2日，日本政府正式签署投降书</p>
+                                    <p>台湾光复：1945年10月25日，台湾回到祖国怀抱</p>
+                                    <p class="significance">抗日战争胜利的原因：</p>
+                                    <ul>
+                                        <li>中国人民巨大的民族觉醒、空前的民族团结和英勇的民族抗争</li>
+                                        <li>中国共产党在全民族抗战中发挥了中流砥柱作用</li>
+                                        <li>世界上一切爱好和平与正义的国家和人民的支持</li>
+                                    </ul>
+                                    <p class="significance">抗日战争胜利的意义：</p>
+                                    <ul>
+                                        <li>是中国近代以来反抗外敌入侵第一次取得完全胜利的民族解放战争</li>
+                                        <li>促进了中华民族的觉醒，为中国共产党带领中国人民实现彻底的民族独立和人民解放奠定了重要基础</li>
+                                        <li>中国战场是世界反法西斯战争的东方主战场，对世界反法西斯战争的胜利、维护世界和平作出了巨大贡献</li>
+                                        <li>中国的国际地位得到提高</li>
+                                    </ul>
+                                `,
+                                people: []
+                            }
+                        ]
+                    }
+                ]
+            },
+            unit7: {
+                title: "第七单元 人民解放战争",
+                lessons: [
+                    {
+                        title: "第20课 内战爆发",
+                        events: [
+                            {
+                                title: "重庆谈判 (1945年8月-10月)",
+                                details: `
+                                    <p>背景：抗战胜利后，蒋介石三次电邀毛泽东到重庆面商国家大计</p>
+                                    <p>目的：</p>
+                                    <ul>
+                                        <li>国民党：为发动内战争取时间，欺骗舆论</li>
+                                        <li>共产党：争取和平，揭露蒋介石假和平真内战的阴谋</li>
+                                    </ul>
+                                    <p>结果：1945年10月10日，国共双方签署《政府与中共代表会谈纪要》，即"双十协定"</p>
+                                    <p>内容：双方同意以和平、民主、团结、统一为基础，长期合作，坚决避免内战，建设独立、自由和富强的新中国；召开政治协商会议</p>
+                                `,
+                                people: ["重庆谈判"]
+                            },
+                            {
+                                title: "政治协商会议召开 (1946年1月)",
+                                details: `
+                                    <p>内容：讨论了建立联合政府、和平建国纲领、召开国民大会等问题</p>
+                                    <p>意义：为中国实现民主统一、和平建国带来了一线曙光</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "国民党发动内战",
+                                details: `
+                                    <p>1946年6月：蒋介石公然违背"双十协定"，撕毁政协决议，全力围攻中原解放区</p>
+                                    <p>标志：全面内战爆发</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "解放区军民的自卫反击",
+                                details: `
+                                    <p>战略：毛泽东提出"一切反动派都是纸老虎"的著名论断</p>
+                                    <p>战术：以运动战为主要作战方法，以歼灭敌人有生力量为主要目标</p>
+                                    <p>战果：解放军经过8个月的作战，粉碎了国民党军的全面进攻</p>
+                                `,
+                                people: []
+                            }
+                        ]
+                    },
+                    {
+                        title: "第21课 人民解放战争的胜利",
+                        events: [
+                            {
+                                title: "解放区的土地改革",
+                                details: `
+                                    <p>1947年：中国共产党颁布《中国土地法大纲》</p>
+                                    <p>内容：没收地主土地，废除封建剥削的土地制度，实行耕者有其田，按照农村人口平均分配土地</p>
+                                    <p>意义：使农村的阶级关系和土地占有状况发生了根本性变化，激发了农民革命和生产的积极性，为人民解放战争的胜利提供了重要的人力、物力保障</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "战略进攻",
+                                details: `
+                                    <p>1947年夏：刘伯承、邓小平率领晋冀鲁豫解放军主力，千里跃进大别山</p>
+                                    <p>意义：揭开了人民解放军战略进攻的序幕</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "战略决战",
+                                details: `
+                                    <p>三大战役(1948年9月-1949年1月)：</p>
+                                    <ul>
+                                        <li>辽沈战役(1948年9月-11月)：解放东北全境</li>
+                                        <li>淮海战役(1948年11月-1949年1月)：解放了长江中下游以北的广大地区</li>
+                                        <li>平津战役(1948年11月-1949年1月)：华北全境基本解放</li>
+                                    </ul>
+                                    <p>意义：共歼灭和改编国民党军队150多万人，国民党军队的主力基本被消灭，大大加速了人民解放战争在全国的胜利</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "渡江战役 (1949年4月)",
+                                details: `
+                                    <p>背景：1949年4月，国共北平和谈破裂</p>
+                                    <p>经过：人民解放军百万雄师兵分三路，横渡长江</p>
+                                    <p>结果：1949年4月23日，南京解放，宣告了国民党反动统治的覆灭</p>
+                                `,
+                                people: []
+                            },
+                            {
+                                title: "人民解放战争胜利的原因",
+                                details: `
+                                    <ul>
+                                        <li>中国共产党的正确领导</li>
+                                        <li>人民解放军的英勇作战</li>
+                                        <li>人民群众的大力支持</li>
+                                        <li>国民党统治腐败，不得人心</li>
+                                    </ul>
+                                `,
+                                people: []
+                            }
+                        ]
+                    }
+                ]
+            }
+        };
+
+        // 人物数据
+        const peopleData = {
+            "虎门销烟": [
+                {
+                    name: "林则徐",
+                    details: "林则徐(1785-1850)，字元抚，福建侯官人。清朝后期政治家、思想家和诗人。1839年，林则徐作为钦差大臣赴广东禁烟，在虎门海滩当众销毁鸦片，显示了中华民族反抗外来侵略的决心。他是中国近代第一位民族英雄，被誉为'开眼看世界的第一人'。"
+                }
+            ],
+            "鸦片战争": [
+                {
+                    name: "关天培",
+                    details: "关天培(1781-1841)，江苏淮安人。鸦片战争时期著名抗英将领。1841年2月，英军进攻虎门炮台，关天培率部奋勇抵抗，最终壮烈殉国。"
+                },
+                {
+                    name: "葛云飞",
+                    details: "葛云飞(1789-1841)，浙江绍兴人。鸦片战争时期定海总兵。1841年9月，英军再次进攻定海，葛云飞与王锡朋、郑国鸿三总兵率部浴血奋战六昼夜，最终全部壮烈牺牲。"
+                },
+                {
+                    name: "陈化成",
+                    details: "陈化成(1776-1842)，福建同安人。鸦片战争时期江南提督。1842年6月，英军进攻吴淞炮台，年近七旬的陈化成率部抵抗，身负重伤仍坚持战斗，最终壮烈殉国。"
+                }
+            ],
+            "第二次鸦片战争": [
+                {
+                    name: "僧格林沁",
+                    details: "僧格林沁(1811-1865)，蒙古科尔沁旗人。第二次鸦片战争时期清军统帅。1859年在大沽口战役中指挥清军取得胜利，击退英法联军。1860年八里桥之战中率部英勇抵抗，但最终失败。"
+                }
+            ],
+            "太平天国运动": [
+                {
+                    name: "洪秀全",
+                    details: "洪秀全(1814-1864)，广东花县人。太平天国运动领袖。创立拜上帝会，1851年在广西金田村发动起义，建立太平天国，定都天京(南京)。1864年天京陷落前夕病逝。"
+                },
+                {
+                    name: "杨秀清",
+                    details: "杨秀清(1823-1856)，广西桂平人。太平天国东王。金田起义主要领导人之一，定都天京后掌握军政大权。1856年在天京事变中被杀。"
+                },
+                {
+                    name: "石达开",
+                    details: "石达开(1831-1863)，广西贵县人。太平天国翼王。杰出的军事家，屡建战功。天京事变后率部出走，1863年在四川大渡河兵败被俘遇害。"
+                },
+                {
+                    name: "李秀成",
+                    details: "李秀成(1823-1864)，广西藤县人。太平天国后期主要将领。被封为忠王，多次击败清军。天京陷落后被俘，写下数万字的《李秀成自述》后被杀。"
+                }
+            ],
+            "洋务运动": [
+                {
+                    name: "奕䜣",
+                    details: "奕䜣(1833-1898)，道光帝第六子，咸丰帝异母弟。洋务运动中央代表人物，主持总理各国事务衙门，支持洋务派开展自强运动。"
+                },
+                {
+                    name: "曾国藩",
+                    details: "曾国藩(1811-1872)，湖南湘乡人。晚清重臣，湘军创立者。洋务运动地方代表人物之一，创办安庆内军械所(中国最早的近代兵工厂)。"
+                },
+                {
+                    name: "李鸿章",
+                    details: "李鸿章(1823-1901)，安徽合肥人。晚清重臣，淮军创立者。洋务运动核心人物，创办江南制造总局、轮船招商局等，组建北洋海军。"
+                },
+                {
+                    name: "左宗棠",
+                    details: "左宗棠(1812-1885)，湖南湘阴人。晚清重臣。洋务运动代表人物之一，创办福州船政局，率军收复新疆。"
+                },
+                {
+                    name: "张之洞",
+                    details: "张之洞(1837-1909)，直隶南皮人。晚清重臣。洋务运动后期代表人物，创办汉阳铁厂、湖北织布局等，提出'中学为体，西学为用'主张。"
+                }
+            ],
+            "边疆危机": [
+                {
+                    name: "左宗棠",
+                    details: "左宗棠(1812-1885)，湖南湘阴人。1875年受命督办新疆军务，采取'先北后南，缓进急战'策略，1878年收复除伊犁外的新疆全境。"
+                }
+            ],
+            "甲午中日战争": [
+                {
+                    name: "邓世昌",
+                    details: "邓世昌(1849-1894)，广东番禺人。北洋海军致远舰管带。1894年9月黄海海战中，率致远舰奋勇作战，在舰体严重受损后下令撞向敌舰，不幸被鱼雷击中，与舰同沉，壮烈殉国。"
+                },
+                {
+                    name: "丁汝昌",
+                    details: "丁汝昌(1836-1895)，安徽庐江人。北洋海军提督。黄海海战中负伤仍坚持指挥。威海卫战役中拒绝投降，服毒自尽。"
+                },
+                {
+                    name: "左宝贵",
+                    details: "左宝贵(1837-1894)，山东费县人。清军将领。1894年平壤战役中率部坚守玄武门，身先士卒，最终壮烈牺牲。"
+                }
+            ],
+            "戊戌变法": [
+                {
+                    name: "康有为",
+                    details: "康有为(1858-1927)，广东南海人。戊戌变法主要领导人。著《新学伪经考》《孔子改制考》等，宣传变法思想。1895年发起'公车上书'，1898年协助光绪帝推行新政。变法失败后流亡海外。"
+                },
+                {
+                    name: "梁启超",
+                    details: "梁启超(1873-1929)，广东新会人。戊戌变法主要领导人，康有为弟子。主编《时务报》，宣传变法思想，影响很大。变法失败后流亡日本，继续宣传改良思想。"
+                },
+                {
+                    name: "光绪帝",
+                    details: "光绪帝(1871-1908)，清朝第十一位皇帝。亲政后支持维新派，1898年6月颁布'明定国是'诏书，宣布变法。戊戌政变后被慈禧太后囚禁。"
+                },
+                {
+                    name: "谭嗣同",
+                    details: "谭嗣同(1865-1898)，湖南浏阳人。戊戌六君子之一。积极参与变法，著《仁学》。政变后拒绝逃亡，表示'各国变法，无不从流血而成'，被捕后英勇就义。"
+                }
+            ],
+            "孙中山": [
+                {
+                    name: "孙中山",
+                    details: "孙中山(1866-1925)，广东香山人。伟大的民主革命先行者。1894年创立兴中会，1905年组建中国同盟会，提出三民主义。1911年领导辛亥革命，推翻清朝统治。1912年就任中华民国临时大总统。后发起二次革命、护国运动、护法运动等，1924年改组国民党，实行联俄、联共、扶助农工三大政策。"
+                }
+            ],
+            "国共合作": [
+                {
+                    name: "孙中山",
+                    details: "孙中山(1866-1925)，在共产国际帮助下，决定改组国民党，实行联俄、联共、扶助农工三大政策。1924年主持召开国民党一大，实现国共合作。"
+                },
+                {
+                    name: "李大钊",
+                    details: "李大钊(1889-1927)，中国最早的马克思主义者之一。帮助孙中山改组国民党，参加国民党一大，当选为中央执行委员。"
+                },
+                {
+                    name: "廖仲恺",
+                    details: "廖仲恺(1877-1925)，国民党左派领袖。协助孙中山改组国民党，坚决执行联俄、联共、扶助农工三大政策。"
+                }
+            ],
+            "国民党右派": [
+                {
+                    name: "蒋介石",
+                    details: "蒋介石(1887-1975)，浙江奉化人。1926年制造中山舰事件，1927年发动四一二反革命政变，屠杀共产党人和革命群众，导致第一次国共合作破裂。"
+                },
+                {
+                    name: "汪精卫",
+                    details: "汪精卫(1883-1944)，原为国民党左派，1927年7月15日在武汉发动'分共会议'，公开叛变革命。"
+                }
+            ],
+            "红军长征": [
+                {
+                    name: "毛泽东",
+                    details: "毛泽东(1893-1976)，湖南湘潭人。长征中提出向贵州进军的建议，在遵义会议上被增选为中央政治局常委，开始确立在党中央的领导地位。"
+                },
+                {
+                    name: "周恩来",
+                    details: "周恩来(1898-1976)，长征初期参与军事指挥，遵义会议上支持毛泽东的正确主张，后协助毛泽东指挥红军胜利完成长征。"
+                },
+                {
+                    name: "朱德",
+                    details: "朱德(1886-1976)，长征中任红军总司令，与张国焘分裂主义进行斗争，维护党和红军的团结。"
+                }
+            ],
+            "九一八事变": [
+                {
+                    name: "张学良",
+                    details: "张学良(1901-2001)，东北军统帅。九一八事变时执行蒋介石不抵抗政策，导致东北迅速沦陷。后发动西安事变，逼蒋抗日。"
+                },
+                {
+                    name: "马占山",
+                    details: "马占山(1885-1950)，九一八事变后任黑龙江省代主席，组织江桥抗战，打响了武装抗日的第一枪。"
+                }
+            ],
+            "正面战场": [
+                {
+                    name: "李宗仁",
+                    details: "李宗仁(1891-1969)，广西临桂人。台儿庄战役指挥官，指挥中国军队取得抗战以来正面战场最大胜利。"
+                },
+                {
+                    name: "张自忠",
+                    details: "张自忠(1891-1940)，山东临清人。抗战名将，1940年在枣宜会战中壮烈殉国，是抗战中牺牲的最高级别将领。"
+                }
+            ],
+            "重庆谈判": [
+                {
+                    name: "毛泽东",
+                    details: "毛泽东(1893-1976)，1945年8月赴重庆与蒋介石谈判，表现出中国共产党争取和平的诚意，揭露了国民党假和平真内战的阴谋。"
+                },
+                {
+                    name: "周恩来",
+                    details: "周恩来(1898-1976)，陪同毛泽东赴重庆谈判，在谈判中发挥了重要作用。"
+                },
+                {
+                    name: "蒋介石",
+                    details: "蒋介石(1887-1975)，邀请毛泽东赴重庆谈判，实际是为发动内战争取时间。"
+                }
+            ],
+            "新文化运动": [
+                {
+                    name: "陈独秀",
+                    details: "陈独秀(1879-1942)，安徽怀宁人。新文化运动发起者，1915年创办《青年杂志》(后改名《新青年》)，提出民主与科学口号。"
+                },
+                {
+                    name: "胡适",
+                    details: "胡适(1891-1962)，安徽绩溪人。新文化运动代表人物，提倡白话文，主张'多研究些问题，少谈些主义'。"
+                },
+                {
+                    name: "鲁迅",
+                    details: "鲁迅(1881-1936)，浙江绍兴人。新文化运动主将，中国现代文学奠基人。代表作《狂人日记》《阿Q正传》等。"
+                },
+                {
+                    name: "李大钊",
+                    details: "李大钊(1889-1927)，河北乐亭人。新文化运动代表人物，最早在中国传播马克思主义。"
+                }
+            ],
+            "马克思主义传播": [
+                {
+                    name: "李大钊",
+                    details: "李大钊(1889-1927)，1918年发表《庶民的胜利》《布尔什维主义的胜利》，1919年发表《我的马克思主义观》，是中国最早的马克思主义传播者。"
+                },
+                {
+                    name: "陈独秀",
+                    details: "陈独秀(1879-1942)，五四运动后开始接受和宣传马克思主义，1920年在上海成立马克思主义研究会。"
+                }
+            ],
+            "袁世凯复辟": [
+                {
+                    name: "袁世凯",
+                    details: "袁世凯(1859-1916)，河南项城人。北洋军阀首领。1912年窃取辛亥革命果实，就任中华民国临时大总统。1914年解散国会，废除《临时约法》，实行独裁统治。1915年接受日本'二十一条'，同年12月宣布恢复帝制，改国号为中华帝国，年号洪宪。1916年3月被迫取消帝制，6月在众叛亲离中去世。"
+                },
+                {
+                    name: "蔡锷",
+                    details: "蔡锷(1882-1916)，湖南邵阳人。近代军事家。1915年袁世凯称帝时，蔡锷秘密离开北京，辗转回到云南，与唐继尧、李烈钧等宣布云南独立，组织护国军讨袁。护国战争迫使袁世凯取消帝制。1916年因病去世。"
+                },
+                {
+                    name: "段祺瑞",
+                    details: "段祺瑞(1865-1936)，安徽合肥人。北洋军阀皖系首领。袁世凯死后，成为北洋政府实际掌权者。1917年拒绝恢复《临时约法》和国会，导致护法运动爆发。1920年直皖战争中战败下台。"
+                },
+                {
+                    name: "冯国璋",
+                    details: "冯国璋(1859-1919)，直隶河间人。北洋军阀直系首领。袁世凯死后成为副总统，1917年代理大总统。1918年去职。"
+                },
+                {
+                    name: "张作霖",
+                    details: "张作霖(1875-1928)，奉天海城人。奉系军阀首领。控制东北地区，1927年就任北洋政府陆海军大元帅，成为国家元首。1928年被日本关东军炸死于皇姑屯。"
+                }
+            ]
+        };
+
+        // 初始化脑图
+        function initMindmaps() {
+            for (const unitId in lessonData) {
+                createMindmap(unitId);
+            }
+        }
+
+        // 创建脑图
+        function createMindmap(unitId) {
+            const mindmap = document.getElementById(`${unitId}-mindmap`);
+            const centralNode = mindmap.querySelector('.central-node');
+            const lessons = lessonData[unitId].lessons;
+            
+            // 设置中心节点位置
+            centralNode.style.left = '50%';
+            centralNode.style.top = '50%';
+            
+            // 创建分支
+            const angleStep = 360 / lessons.length;
+            let currentAngle = 0;
+            
+            lessons.forEach((lesson, index) => {
+                // 计算分支位置
+                const radius = 180;
+                const centerX = mindmap.offsetWidth / 2;
+                const centerY = mindmap.offsetHeight / 2;
+                const x = centerX + radius * Math.cos(currentAngle * Math.PI / 180);
+                const y = centerY + radius * Math.sin(currentAngle * Math.PI / 180);
+                
+                // 创建分支节点
+                const branch = document.createElement('div');
+                branch.className = 'branch';
+                branch.textContent = lesson.title;
+                branch.style.left = `${x - 75}px`;
+                branch.style.top = `${y - 75}px`;
+                branch.onclick = function(e) {
+                    e.stopPropagation();
+                    showLessonContent(unitId, index);
+                };
+                mindmap.appendChild(branch);
+                
+                // 创建连接线
+                const connector = document.createElement('div');
+                connector.className = 'connector';
+                const length = radius;
+                const angle = currentAngle;
+                connector.style.width = `${length}px`;
+                connector.style.left = `${centerX}px`;
+                connector.style.top = `${centerY}px`;
+                connector.style.transform = `rotate(${angle}deg)`;
+                mindmap.insertBefore(connector, branch);
+                
+                // 创建子分支
+                const eventRadius = 120;
+                const eventAngleStep = 60;
+                let eventAngle = angle - (lesson.events.length - 1) * eventAngleStep / 2;
+                
+                lesson.events.forEach((event, eventIndex) => {
+                    const eventX = x + eventRadius * Math.cos(eventAngle * Math.PI / 180);
+                    const eventY = y + eventRadius * Math.sin(eventAngle * Math.PI / 180);
+                    
+                    const subBranch = document.createElement('div');
+                    subBranch.className = 'sub-branch';
+                    subBranch.textContent = event.title.split('(')[0];
+                    subBranch.style.left = `${eventX - 60}px`;
+                    subBranch.style.top = `${eventY - 20}px`;
+                    subBranch.onclick = function(e) {
+                        e.stopPropagation();
+                        showEventDetails(unitId, index, eventIndex);
+                    };
+                    mindmap.appendChild(subBranch);
+                    
+                    // 创建子连接线
+                    const subConnector = document.createElement('div');
+                    subConnector.className = 'connector';
+                    const subLength = eventRadius;
+                    const subAngle = eventAngle;
+                    subConnector.style.width = `${subLength}px`;
+                    subConnector.style.left = `${x}px`;
+                    subConnector.style.top = `${y}px`;
+                    subConnector.style.transform = `rotate(${subAngle}deg)`;
+                    subConnector.style.opacity = '0.7';
+                    mindmap.insertBefore(subConnector, subBranch);
+                    
+                    eventAngle += eventAngleStep;
+                });
+                
+                currentAngle += angleStep;
+            });
+        }
+
+        // 显示课程内容
+        function showLessonContent(unitId, lessonIndex = null) {
+            const panel = document.getElementById('lessonPanel');
+            const title = document.getElementById('panelLessonTitle');
+            const content = document.getElementById('lessonContent');
+            
+            title.textContent = lessonData[unitId].title;
+            content.innerHTML = '';
+            
+            if (lessonIndex !== null) {
+                // 显示单课内容
+                const lesson = lessonData[unitId].lessons[lessonIndex];
+                title.textContent += ' - ' + lesson.title;
+                
+                const lessonDiv = document.createElement('div');
+                lessonDiv.className = 'lesson-content';
+                
+                lesson.events.forEach((event, index) => {
+                    const eventDiv = document.createElement('div');
+                    eventDiv.className = 'event';
+                    
+                    const eventTitle = document.createElement('div');
+                    eventTitle.className = 'event-title';
+                    eventTitle.innerHTML = `
+                        ${event.title}
+                        ${event.people.length > 0 ? 
+                            `<button class="people-btn" onclick="showPeopleModal(event, '${event.people[0]}')">
+                                <i class="fas fa-user"></i> 重点人物
+                            </button>` : ''}
+                    `;
+                    eventTitle.onclick = function() {
+                        const details = this.nextElementSibling;
+                        details.style.display = details.style.display === 'block' ? 'none' : 'block';
+                    };
+                    
+                    const eventDetails = document.createElement('div');
+                    eventDetails.className = 'event-details';
+                    eventDetails.innerHTML = event.details;
+                    
+                    eventDiv.appendChild(eventTitle);
+                    eventDiv.appendChild(eventDetails);
+                    lessonDiv.appendChild(eventDiv);
+                });
+                
+                content.appendChild(lessonDiv);
+            } else {
+                // 显示整个单元内容
+                lessonData[unitId].lessons.forEach((lesson, lIndex) => {
+                    const lessonDiv = document.createElement('div');
+                    lessonDiv.className = 'lesson';
+                    
+                    const lessonTitle = document.createElement('h3');
+                    lessonTitle.textContent = lesson.title;
+                    lessonTitle.style.cursor = 'pointer';
+                    lessonTitle.style.color = 'var(--secondary-color)';
+                    lessonTitle.onclick = function() {
+                        showLessonContent(unitId, lIndex);
+                    };
+                    
+                    lessonDiv.appendChild(lessonTitle);
+                    content.appendChild(lessonDiv);
+                });
+            }
+            
+            panel.classList.add('active');
+        }
+
+        // 显示事件详情
+        function showEventDetails(unitId, lessonIndex, eventIndex) {
+            const event = lessonData[unitId].lessons[lessonIndex].events[eventIndex];
+            
+            const panel = document.getElementById('lessonPanel');
+            const title = document.getElementById('panelLessonTitle');
+            const content = document.getElementById('lessonContent');
+            
+            title.textContent = `${lessonData[unitId].title} - ${lessonData[unitId].lessons[lessonIndex].title}`;
+            content.innerHTML = '';
+            
+            const eventDiv = document.createElement('div');
+            eventDiv.className = 'event';
+            
+            const eventTitle = document.createElement('div');
+            eventTitle.className = 'event-title';
+            eventTitle.innerHTML = `
+                ${event.title}
+                ${event.people.length > 0 ? 
+                    `<button class="people-btn" onclick="showPeopleModal(event, '${event.people[0]}')">
+                        <i class="fas fa-user"></i> 重点人物
+                    </button>` : ''}
+            `;
+            
+            const eventDetails = document.createElement('div');
+            eventDetails.className = 'event-details';
+            eventDetails.style.display = 'block';
+            eventDetails.innerHTML = event.details;
+            
+            eventDiv.appendChild(eventTitle);
+            eventDiv.appendChild(eventDetails);
+            content.appendChild(eventDiv);
+            
+            panel.classList.add('active');
+        }
+
+        // 关闭课程面板
+        function closeLessonPanel() {
+            document.getElementById('lessonPanel').classList.remove('active');
+        }
+
+        // 切换脑图显示/隐藏
+        function toggleMindmap(unitId) {
+            const mindmap = document.getElementById(`${unitId}-mindmap`);
+            mindmap.style.display = mindmap.style.display === 'none' ? 'block' : 'none';
+        }
+
+        // 显示人物模态框
+        function showPeopleModal(event, eventName) {
+            event.stopPropagation();
+            
+            const modal = document.getElementById('peopleModal');
+            const title = document.getElementById('modalTitle');
+            const list = document.getElementById('peopleList');
+            
+            title.textContent = eventName + ' - 重点人物';
+            list.innerHTML = '';
+            
+            if (peopleData[eventName]) {
+                peopleData[eventName].forEach(person => {
+                    const item = document.createElement('div');
+                    item.className = 'person-item';
+                    item.innerHTML = `
+                        <h4>${person.name}</h4>
+                        <div class="person-details">${person.details}</div>
+                    `;
+                    item.onclick = function() {
+                        const details = this.querySelector('.person-details');
+                        if (details.style.display === 'block') {
+                            details.style.display = 'none';
+                        } else {
+                            document.querySelectorAll('.person-details').forEach(d => {
+                                d.style.display = 'none';
+                            });
+                            details.style.display = 'block';
+                        }
+                    };
+                    list.appendChild(item);
+                });
+            } else {
+                list.innerHTML = '<p>暂无相关人物信息</p>';
+            }
+            
+            modal.style.display = 'flex';
+        }
+
+        // 关闭人物模态框
+        function closePeopleModal() {
+            document.getElementById('peopleModal').style.display = 'none';
+        }
+
+        // 打开搜索模态框
+        function openSearchModal() {
+            document.getElementById('searchModal').style.display = 'flex';
+            document.getElementById('searchInput').focus();
+        }
+
+        // 关闭搜索模态框
+        function closeSearchModal() {
+            document.getElementById('searchModal').style.display = 'none';
+        }
+
+        // 执行搜索
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            const resultsContainer = document.getElementById('searchResults');
+            resultsContainer.innerHTML = '';
+            
+            if (searchTerm === '') {
+                resultsContainer.innerHTML = '<p>请输入搜索内容</p>';
+                return;
+            }
+            
+            const results = [];
+            
+            // 在所有单元、课程和事件中搜索
+            for (const unitId in lessonData) {
+                const unit = lessonData[unitId];
+                
+                // 搜索单元标题
+                if (unit.title.includes(searchTerm)) {
+                    results.push({
+                        type: 'unit',
+                        unitId: unitId,
+                        title: unit.title,
+                        path: unit.title,
+                        content: unit.title
+                    });
+                }
+                
+                // 搜索课程
+                unit.lessons.forEach((lesson, lessonIndex) => {
+                    // 搜索课程标题
+                    if (lesson.title.includes(searchTerm)) {
+                        results.push({
+                            type: 'lesson',
+                            unitId: unitId,
+                            lessonIndex: lessonIndex,
+                            title: lesson.title,
+                            path: `${unit.title} > ${lesson.title}`,
+                            content: lesson.title
+                        });
+                    }
+                    
+                    // 搜索事件
+                    lesson.events.forEach((event, eventIndex) => {
+                        // 搜索事件标题
+                        if (event.title.includes(searchTerm)) {
+                            results.push({
+                                type: 'event',
+                                unitId: unitId,
+                                lessonIndex: lessonIndex,
+                                eventIndex: eventIndex,
+                                title: event.title,
+                                path: `${unit.title} > ${lesson.title}`,
+                                content: event.title
+                            });
+                        }
+                        
+                        // 搜索事件内容
+                        if (event.details.includes(searchTerm)) {
+                            // 提取包含搜索词的部分内容作为预览
+                            const startIndex = event.details.indexOf(searchTerm);
+                            const previewStart = Math.max(0, startIndex - 20);
+                            const previewEnd = Math.min(event.details.length, startIndex + searchTerm.length + 50);
+                            let preview = event.details.substring(previewStart, previewEnd);
+                            
+                            // 高亮搜索词
+                            preview = preview.replace(new RegExp(searchTerm, 'g'), match => 
+                                `<span class="highlight">${match}</span>`);
+                            
+                            results.push({
+                                type: 'event-content',
+                                unitId: unitId,
+                                lessonIndex: lessonIndex,
+                                eventIndex: eventIndex,
+                                title: event.title,
+                                path: `${unit.title} > ${lesson.title}`,
+                                content: preview
+                            });
+                        }
+                    });
+                });
+            }
+            
+            // 显示搜索结果
+            if (results.length === 0) {
+                resultsContainer.innerHTML = '<p>没有找到匹配的结果</p>';
+            } else {
+                results.forEach(result => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.innerHTML = `
+                        <div class="search-result-title">${result.title}</div>
+                        <div class="search-result-context">${result.content}</div>
+                        <div class="search-result-path">${result.path}</div>
+                    `;
+                    
+                    // 点击结果跳转到相应内容
+                    resultItem.onclick = function() {
+                        closeSearchModal();
+                        
+                        switch(result.type) {
+                            case 'unit':
+                                showLessonContent(result.unitId);
+                                break;
+                            case 'lesson':
+                                showLessonContent(result.unitId, result.lessonIndex);
+                                break;
+                            case 'event':
+                            case 'event-content':
+                                showEventDetails(result.unitId, result.lessonIndex, result.eventIndex);
+                                break;
+                        }
+                        
+                        // 滚动到内容面板顶部
+                        document.getElementById('lessonPanel').scrollTop = 0;
+                    };
+                    
+                    resultsContainer.appendChild(resultItem);
+                });
+            }
+        }
+
+        // 初始化搜索功能
+        function initSearch() {
+            const searchInput = document.getElementById('searchInput');
+            
+            // 按下回车键执行搜索
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    performSearch();
+                }
+            });
+            
+            // 点击搜索图标执行搜索
+            document.querySelector('.search-icon').addEventListener('click', function() {
+                performSearch();
+            });
+        }
+
+        // 初始化绘图工具
+        function initDrawingTools() {
+            const canvas = document.getElementById('drawingCanvas');
+            const ctx = canvas.getContext('2d');
+            const toolbar = document.getElementById('toolbar');
+            const penTool = document.getElementById('penTool');
+            const eraserTool = document.getElementById('eraserTool');
+            const lineTool = document.getElementById('lineTool');
+            const rectTool = document.getElementById('rectTool');
+            const clearTool = document.getElementById('clearTool');
+            const pointerTool = document.getElementById('pointerTool');
+            const penOptions = document.getElementById('penOptions');
+            const penSizeSlider = document.getElementById('penSize');
+            const penSizeValue = document.getElementById('penSizeValue');
+            
+            // 设置画布尺寸
+            function resizeCanvas() {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            
+            // 初始调整画布尺寸
+            resizeCanvas();
+            window.addEventListener('resize', resizeCanvas);
+            
+            // 绘图状态变量
+            let isDrawing = false;
+            let currentTool = 'pointer'; // 默认指针工具
+            let currentColor = '#ff0000';
+            let currentSize = 3;
+            let isHighlighter = false;
+            let startX, startY;
+            let drawingData = []; // 存储所有绘图数据
+            
+            // 更新画笔大小显示
+            penSizeSlider.addEventListener('input', function() {
+                currentSize = this.value;
+                penSizeValue.textContent = currentSize;
+            });
+            
+            // 画笔颜色选择
+            penOptions.querySelectorAll('.tool-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    currentColor = this.getAttribute('data-color');
+                    isHighlighter = this.getAttribute('data-highlighter') === 'true';
+                    
+                    // 更新活动工具
+                    deactivateAllTools();
+                    penTool.classList.add('active');
+                    currentTool = 'pen';
+                    penOptions.classList.remove('active');
+                });
+            });
+            
+            // 工具激活/停用
+            function deactivateAllTools() {
+                penTool.classList.remove('active');
+                eraserTool.classList.remove('active');
+                lineTool.classList.remove('active');
+                rectTool.classList.remove('active');
+                pointerTool.classList.remove('active');
+                penOptions.classList.remove('active');
+            }
+            
+            // 指针工具
+            pointerTool.addEventListener('click', function() {
+                deactivateAllTools();
+                this.classList.add('active');
+                currentTool = 'pointer';
+                canvas.style.pointerEvents = 'none'; // 禁用画布指针事件
+            });
+            
+            // 画笔工具
+            penTool.addEventListener('click', function() {
+                deactivateAllTools();
+                this.classList.add('active');
+                penOptions.classList.toggle('active');
+                currentTool = 'pen';
+                canvas.style.pointerEvents = 'auto'; // 启用画布指针事件
+            });
+            
+            // 橡皮工具
+            eraserTool.addEventListener('click', function() {
+                deactivateAllTools();
+                this.classList.add('active');
+                currentTool = 'eraser';
+                canvas.style.pointerEvents = 'auto'; // 启用画布指针事件
+            });
+            
+            // 直线工具
+            lineTool.addEventListener('click', function() {
+                deactivateAllTools();
+                this.classList.add('active');
+                currentTool = 'line';
+                canvas.style.pointerEvents = 'auto'; // 启用画布指针事件
+            });
+            
+            // 矩形工具
+            rectTool.addEventListener('click', function() {
+                deactivateAllTools();
+                this.classList.add('active');
+                currentTool = 'rect';
+                canvas.style.pointerEvents = 'auto'; // 启用画布指针事件
+            });
+            
+            // 清屏工具
+            clearTool.addEventListener('click', function() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                drawingData = []; // 清空绘图数据
+            });
+            
+            // 鼠标按下事件
+            canvas.addEventListener('mousedown', function(e) {
+                if (currentTool === 'pointer') return;
+                
+                isDrawing = true;
+                startX = e.clientX;
+                startY = e.clientY;
+                
+                if (currentTool === 'pen' || currentTool === 'eraser') {
+                    ctx.beginPath();
+                    ctx.moveTo(e.clientX, e.clientY);
+                }
+            });
+            
+            // 鼠标移动事件
+            canvas.addEventListener('mousemove', function(e) {
+                if (!isDrawing || currentTool === 'pointer') return;
+                
+                if (currentTool === 'pen') {
+                    ctx.lineTo(e.clientX, e.clientY);
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.lineWidth = currentSize;
+                    ctx.strokeStyle = currentColor;
+                    if (isHighlighter) {
+                        ctx.globalAlpha = 0.5;
+                    } else {
+                        ctx.globalAlpha = 1;
+                    }
+                    ctx.stroke();
+                } else if (currentTool === 'eraser') {
+                    // 橡皮擦只擦除画笔画出的内容
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'destination-out';
+                    ctx.lineTo(e.clientX, e.clientY);
+                    ctx.lineCap = 'round';
+                    ctx.lineJoin = 'round';
+                    ctx.lineWidth = currentSize * 2; // 橡皮擦大一些
+                    ctx.stroke();
+                    ctx.restore();
+                }
+            });
+            
+            // 鼠标抬起事件
+            canvas.addEventListener('mouseup', function(e) {
+                if (!isDrawing || currentTool === 'pointer') return;
+                
+                if (currentTool === 'line') {
+                    ctx.beginPath();
+                    ctx.moveTo(startX, startY);
+                    ctx.lineTo(e.clientX, e.clientY);
+                    ctx.lineWidth = currentSize;
+                    ctx.strokeStyle = currentColor;
+                    if (isHighlighter) {
+                        ctx.globalAlpha = 0.5;
+                    } else {
+                        ctx.globalAlpha = 1;
+                    }
+                    ctx.stroke();
+                } else if (currentTool === 'rect') {
+                    const width = e.clientX - startX;
+                    const height = e.clientY - startY;
+                    
+                    ctx.beginPath();
+                    ctx.rect(startX, startY, width, height);
+                    ctx.lineWidth = currentSize;
+                    ctx.strokeStyle = currentColor;
+                    if (isHighlighter) {
+                        ctx.globalAlpha = 0.5;
+                    } else {
+                        ctx.globalAlpha = 1;
+                    }
+                    ctx.stroke();
+                }
+                
+                isDrawing = false;
+            });
+            
+            // 鼠标离开画布
+            canvas.addEventListener('mouseleave', function() {
+                isDrawing = false;
+            });
+            
+            // 默认激活指针工具
+            pointerTool.click();
+        }
+
+        // 点击模态框外部关闭
+        window.onclick = function(event) {
+            const peopleModal = document.getElementById('peopleModal');
+            const searchModal = document.getElementById('searchModal');
+            const penOptions = document.getElementById('penOptions');
+            
+            if (event.target === peopleModal) {
+                peopleModal.style.display = 'none';
+            }
+            
+            if (event.target === searchModal) {
+                searchModal.style.display = 'none';
+            }
+            
+            // 点击工具栏外部关闭画笔选项
+            if (!event.target.closest('#penTool') && !event.target.closest('#penOptions')) {
+                penOptions.classList.remove('active');
+            }
+        }
+
+        // 初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            initMindmaps();
+            initSearch();
+            initDrawingTools();
+        });
+    </script>
+</body>
+</html>
